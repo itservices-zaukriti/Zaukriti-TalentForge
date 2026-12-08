@@ -1,0 +1,78 @@
+
+.zds {
+  background: var(--zd-background);
+  color: var(--zd-text);
+  font: 1rem/1.55 var(--zd-font);
+}
+.zds :focus-visible { outline: 3px solid var(--zd-focus); outline-offset: 3px; }
+.zds h1, .zds h2, .zds h3, .zds p { color: inherit; }
+.zds h1, .zds h2, .zds h3 { letter-spacing: -.025em; }
+.zds h2 { font-size: clamp(1.3rem, 3vw, 1.75rem); }
+.zd-field { display: grid; min-inline-size: 0; gap: .35rem; }
+.zd-field label, .zd-table th { font-weight: 650; }
+.zd-field label, .zd-status, .zd-field small { font-size: .9rem; }
+.zd-field small { color: var(--zd-muted); }
+.zd-field input, .zd-field select, .zd-field textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--zd-control);
+  padding: .55rem .7rem;
+  border: 1px solid var(--zd-border);
+  border-radius: .5rem;
+  background: var(--zd-panel);
+  color: var(--zd-text);
+  font: inherit;
+}
+.zd-field textarea { resize: vertical; }
+.zd-field input[type="file"] { overflow: hidden; }
+.zd-field input::file-selector-button { margin-inline-end: .7rem; font: inherit; }
+.zd-button {
+  min-block-size: var(--zd-control);
+  padding: .55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  background: var(--zd-accent);
+  color: var(--zd-on-accent);
+  font: 600 1rem/1.3 var(--zd-font);
+  cursor: pointer;
+}
+.zd-button-secondary { color: var(--zd-text); background: var(--zd-panel); border-color: var(--zd-border); }
+.zd-button:disabled { cursor: not-allowed; opacity: .62; }
+.zd-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.zd-status {
+  display: inline-flex;
+  color: var(--zd-muted);
+  border: 1px solid currentColor;
+  border-radius: 1rem;
+  padding: .18rem .6rem;
+  font-weight: 650;
+}
+.zd-status[data-tone="success"], .zd-feedback[data-state="confirmation"] { color: var(--zd-success); }
+.zd-status[data-tone="warning"] { color: var(--zd-warning); }
+.zd-status[data-tone="error"], .zd-feedback[data-state="error"] { color: var(--zd-error); }
+.zd-feedback { background: var(--zd-subtle); padding: var(--zd-space); border-radius: var(--zd-radius); }
+.zd-table-viewport { max-inline-size: 100%; overflow: auto; overscroll-behavior-inline: contain; }
+.zd-table { inline-size: 100%; text-align: start; border-collapse: collapse; }
+.zd-table caption { text-align: start; font-weight: 650; padding-block: .65rem; }
+.zd-table th, .zd-table td {
+  text-align: start;
+  padding: .72rem;
+  vertical-align: top;
+  border-block-end: 1px solid var(--zd-border);
+}
+.zd-table thead { background: var(--zd-subtle); }
+.zd-timeline { display: grid; gap: .8rem; padding-inline-start: 1.5rem; }
+.zd-timeline li > span { display: block; color: var(--zd-muted); }
+.zd-timeline li[aria-current="step"]::marker { color: var(--zd-accent); font-weight: 700; }
+.zd-dialog {
+  max-inline-size: min(34rem, calc(100% - 2rem));
+  border: 1px solid var(--zd-border);
+  border-radius: var(--zd-radius);
+  background: var(--zd-panel);
+  color: var(--zd-text);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.zd-dialog::backdrop { background: #07111dc9; }
+.zd-dialog p { margin-block: 1rem; }
+.zd-composer { display: grid; justify-items: start; gap: .75rem; }
+.zd-composer .zd-field { inline-size: 100%; }

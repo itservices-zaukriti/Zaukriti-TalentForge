@@ -8,15 +8,20 @@
     "build:static": "node scripts/build-static.cjs",
     "verify:static": "node scripts/verify-static.cjs",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:design-preview": "node scripts/build-static.cjs --design-preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "gsap": "3.15.1",
+    "lenis": "1.3.30",
     "lucide-react": "1.89.0",
     "next": "16.5.1",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/node": "^20",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",

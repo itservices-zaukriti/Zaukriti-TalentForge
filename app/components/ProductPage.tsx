@@ -1,18 +1,20 @@
 import Link from './SiteLink'
+import CinematicMotion from './CinematicMotion'
 import { Product } from '@/lib/site-data'
 import { ArrowUpRight, CheckCircle2, Play } from 'lucide-react'
 
 export default function ProductPage({ product }: { product: Product }) {
   return (
-    <main style={{ '--accent': product.accent } as React.CSSProperties}>
-      <section className="product-hero page-hero">
+    <main data-cinematic style={{ '--accent': product.accent } as React.CSSProperties}>
+      <CinematicMotion />
+      <section className="product-hero page-hero" data-cinematic-hero>
         <div className="eyebrow">{product.pillar}</div>
-        <h1>{product.name}</h1>
+        <h1 data-cinematic-title>{product.name}</h1>
         <p className="hero-kicker">{product.kicker}</p>
         <h2>{product.promise}</h2>
         <p>{product.summary}</p>
         <div className="hero-actions"><Link className="button button-primary" href="/pilot">Explore a pilot</Link><Link className="text-link" href="/zaukriti-os">Built on Zaukriti OS <ArrowUpRight size={16} /></Link></div>
-        <div className="product-orbit" aria-hidden="true"><span /><span /><i /></div>
+        <div className="product-orbit" data-parallax aria-hidden="true"><span /><span /><i /></div>
       </section>
 
       <section className="section split-section">
@@ -25,7 +27,7 @@ export default function ProductPage({ product }: { product: Product }) {
         <div className="capability-list">{product.capabilities.map((item) => <div key={item}><CheckCircle2 size={18} /><span>{item}</span></div>)}</div>
       </section>
 
-      <section className="section storyboard-section">
+      <section id="storyboard" className="section storyboard-section" data-cinematic-reveal>
         <div className="section-heading"><div><div className="section-label"><Play size={15} /> 60-second film storyboard</div><h2>{product.promise}</h2></div><p>An illustrative story inspired by a common human experience. The scenes depict the product vision.</p></div>
         <div className="storyboard">{product.scenes.map((scene, index) => (
           <article key={scene.time} style={{ '--delay': `${index * 80}ms` } as React.CSSProperties}>

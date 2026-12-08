@@ -32,3 +32,9 @@ jobs:
         run: npm run build:static
       - name: Verify pages, links and assets
         run: npm run verify:static
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build isolated design preview
+        run: npm run build:design-preview
+      - name: Verify public pages and design workflows in Playwright
+        run: npm run test:e2e

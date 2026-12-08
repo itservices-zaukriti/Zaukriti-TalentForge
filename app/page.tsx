@@ -1,16 +1,20 @@
 import Image from 'next/image'
 import Link from './components/SiteLink'
-import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Globe2, GraduationCap, Handshake, HeartPulse, Landmark, Layers3, Play, Sparkles, Users } from 'lucide-react'
+import CinematicMotion from './components/CinematicMotion'
+import IntelligenceField from './components/IntelligenceField'
+import ProductStoryRail from './components/ProductStoryRail'
+import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Clapperboard, Globe2, GraduationCap, Handshake, HeartPulse, Landmark, Layers3, Play, Sparkles, Users } from 'lucide-react'
 import { maturity, products } from '@/lib/site-data'
 
 export default function Home() {
-  return <main className="home-page">
-    <section className="home-hero">
-      <Image className="hero-image" src="/brand/intelligence-without-boundaries.webp" alt="A student, family, professional and citizen connected by one luminous intelligence foundation" fill preload sizes="100vw" />
+  return <main className="home-page" data-cinematic>
+    <CinematicMotion smooth />
+    <section className="home-hero" data-cinematic-hero>
+      <div className="cinematic-parallax" data-parallax><Image className="hero-image" src="/brand/intelligence-without-boundaries.webp" alt="A student, family, professional and citizen connected by one luminous intelligence foundation" fill preload sizes="100vw" /></div>
       <div className="hero-scrim" />
       <div className="hero-content">
         <div className="eyebrow"><span /> Human-centric enterprise AI</div>
-        <h1>Intelligence<br /><em>Without Boundaries</em></h1>
+        <h1 data-cinematic-title>Intelligence<br /><em>Without Boundaries</em></h1>
         <p>One governed intelligence foundation. Four human worlds. Built to make learning, healing, earning and seeking justice more understandable.</p>
         <div className="hero-actions"><Link className="button button-primary" href="/demo">Request a private demo</Link><Link className="button button-ghost" href="/vision">Discover our story</Link></div>
       </div>
@@ -20,7 +24,7 @@ export default function Home() {
 
     <section id="philosophy" className="section philosophy-section">
       <div className="section-label">A philosophy for consequential moments</div>
-      <h2>Every moment in life is an event.</h2>
+      <h2 data-cinematic-reveal>Every moment in life is an event.</h2>
       <div className="philosophy-copy"><p>Not only celebrations or gatherings. The moments that shape a life: when someone learns, seeks care, builds prosperity or asks to be heard.</p><p>Zaukriti.AI exists to make the systems around those moments more intelligent—and more human.</p></div>
       <div className="philosophy-line" />
     </section>
@@ -36,13 +40,29 @@ export default function Home() {
     </section>
 
     <section className="foundation-section">
+      <IntelligenceField />
       <div className="foundation-visual" aria-hidden="true"><div className="core-orb"><span>Z</span></div>{products.map((p,i)=><i key={p.slug} style={{ '--i': i, '--accent': p.accent } as React.CSSProperties}/>)}</div>
-      <div className="foundation-copy"><div className="section-label">The shared foundation</div><h2>Zaukriti OS</h2><p>Our architectural vision for domain-agnostic orchestration, specialist engines, multilingual interaction, canonical meaning and enterprise-grade human oversight.</p><ul><li><Layers3/>One reusable intelligence foundation</li><li><Globe2/>Model and deployment choice</li><li><Users/>Human review and authorization</li><li><CheckCircle2/>Auditability, privacy and isolation</li></ul><Link className="text-link" href="/zaukriti-os">Explore the architecture <ArrowUpRight size={16}/></Link></div>
+      <div className="foundation-copy"><div className="section-label">The shared foundation</div><h2 data-cinematic-reveal>Zaukriti OS</h2><p>Our architectural vision for domain-agnostic orchestration, specialist engines, multilingual interaction, canonical meaning and enterprise-grade human oversight.</p><ul><li><Layers3/>One reusable intelligence foundation</li><li><Globe2/>Model and deployment choice</li><li><Users/>Human review and authorization</li><li><CheckCircle2/>Auditability, privacy and isolation</li></ul><Link className="text-link" href="/zaukriti-os">Explore the architecture <ArrowUpRight size={16}/></Link></div>
     </section>
 
     <section className="section story-preview">
       <div className="section-heading"><div><div className="section-label"><Play size={15}/> Human stories, told with care</div><h2>Technology begins with lived experience.</h2></div><p>Original 60-second film storyboards translate four anonymized moments into responsible product narratives.</p></div>
-      <div className="film-strip">{products.map((p,i)=><Link href={`/${p.slug}`} key={p.slug} style={{ '--accent': p.accent } as React.CSSProperties}><span>00:{String((i+1)*12).padStart(2,'0')}</span><div><Play/><i/></div><strong>{p.promise}</strong></Link>)}</div>
+      <ProductStoryRail>
+        {products.map((product, index) =>
+          <Link href={`/${product.slug}#storyboard`} key={product.slug} className="story-panel" style={{
+            '--accent': product.accent,
+            '--story-position': ['10% 80%', '70% 20%', '99% 48%', '100% 94%'][index],
+          } as React.CSSProperties}>
+            <div className="story-panel-art" aria-hidden="true"><Clapperboard /></div>
+            <div className="story-panel-content">
+              <span className="story-product">{product.name}</span>
+              <strong>{product.promise}</strong>
+              <p>{product.scenes[0].copy}</p>
+              <span className="story-link-label">Read the storyboard</span>
+            </div>
+          </Link>,
+        )}
+      </ProductStoryRail>
     </section>
 
     <section className="section maturity-section">

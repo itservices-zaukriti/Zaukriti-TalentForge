@@ -1,0 +1,35 @@
+
+:where(.zds) {
+  --zd-font: var(--font-sans, system-ui), "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif;
+  --zd-background: #f1f5fa;
+  --zd-panel: #fff;
+  --zd-subtle: #e8eff7;
+  --zd-text: #13243b;
+  --zd-muted: #43566d;
+  --zd-border: #8da1b7;
+  --zd-accent: #07557f;
+  --zd-on-accent: #fff;
+  --zd-focus: #006ea3;
+  --zd-error: #9a272a;
+  --zd-success: #196044;
+  --zd-warning: #79500e;
+  --zd-radius: .75rem;
+  --zd-control: 2.75rem;
+  --zd-space: 1rem;
+  color-scheme: light;
+}
+:where(.zds[data-theme="dark"]) {
+  --zd-background: #090f1a;
+  --zd-panel: #111e2e;
+  --zd-subtle: #1a2a3d;
+  --zd-text: #eff6ff;
+  --zd-muted: #bccce0;
+  --zd-border: #647991;
+  --zd-accent: #a6e8ff;
+  --zd-on-accent: #082231;
+  --zd-focus: #96e3ff;
+  --zd-error: #ffb7b5;
+  --zd-success: #9ce7c9;
+  --zd-warning: #ffcf89;
+  color-scheme: dark;
+}
