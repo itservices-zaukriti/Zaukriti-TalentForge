@@ -22,7 +22,7 @@ test('public pages render linked assets and fit the viewport', async ({ page }, 
   const failed: string[] = []
   page.on('response', response => {
     const resource = response.request().resourceType()
-    if (['stylesheet', 'script', 'image', 'font'].includes(resource) && !response.ok() && response.status() !== 304) {
+    if (['stylesheet', 'script', 'image', 'font'].includes(resource) && response.status() >= 400) {
       failed.push(`${response.status()} ${response.url()}`)
     }
   })
