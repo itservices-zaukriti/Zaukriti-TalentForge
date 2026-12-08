@@ -42,7 +42,7 @@ export default function Home() {
     <section className="foundation-section">
       <IntelligenceField />
       <div className="foundation-visual" aria-hidden="true"><div className="core-orb"><span>Z</span></div>{products.map((p,i)=><i key={p.slug} style={{ '--i': i, '--accent': p.accent } as React.CSSProperties}/>)}</div>
-      <div className="foundation-copy"><div className="section-label">The shared foundation</div><h2 data-cinematic-reveal>Zaukriti OS</h2><p>Our architectural vision for domain-agnostic orchestration, specialist engines, multilingual interaction, canonical meaning and enterprise-grade human oversight.</p><ul><li><Layers3/>One reusable intelligence foundation</li><li><Globe2/>Model and deployment choice</li><li><Users/>Human review and authorization</li><li><CheckCircle2/>Auditability, privacy and isolation</li></ul><Link className="text-link" href="/zaukriti-os">Explore the architecture <ArrowUpRight size={16}/></Link></div>
+      <div className="foundation-copy"><div className="section-label">The shared foundation</div><h2 data-cinematic-reveal>Zaukriti OS</h2><p>Our architectural vision for domain-agnostic orchestration, specialist engines, multilingual interaction, canonical meaning and enterprise-grade human oversight.</p><ul><li><Layers3/>One reusable intelligence foundation</li><li><Globe2/>Model and deployment choice</li><li><Users/>Human review and authorization</li><li><CheckCircle2/>Auditability, privacy and isolation</li></ul><Link className="text-link" href="/os">Explore the architecture <ArrowUpRight size={16}/></Link></div>
     </section>
 
     <section className="section story-preview">

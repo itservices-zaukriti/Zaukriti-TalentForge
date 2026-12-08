@@ -1,7 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
 
 const routes = [
-  '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/zaukriti-os',
+  '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/os', '/zaukriti-os',
   '/enterprise-ai', '/research', '/leadership', '/partnerships', '/demo',
   '/pilot', '/careers', '/contact', '/privacy', '/terms',
 ]
@@ -31,6 +31,7 @@ test('public pages render linked assets and fit the viewport', async ({ page }, 
     expect(response?.status(), route).toBe(200)
     await expect(page.locator('h1'), route).toHaveCount(1)
     await expect(page.locator('h1'), route).toBeVisible()
+    if (route === '/zaukriti-os') await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://zaukriti.ai/os')
     await expect(page.locator('.site-header .wordmark img'), route).toHaveJSProperty('complete', true)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow, route).toBeLessThanOrEqual(2)
@@ -67,7 +68,7 @@ test('cinematic story navigation and native fallbacks', async ({ page }, info) =
   await expect(rail.getByRole('link', { name: /Zaukriti.VuHalo/ })).toHaveAttribute('href', '/vuhalo#storyboard')
   await rail.scrollIntoViewIfNeeded()
   await screenshot(page, info, 'product-stories')
-  await page.goto('/zaukriti-os')
+  await page.goto('/os')
   const disclosure = page.locator('summary').filter({ hasText: 'Human authorization' })
   await disclosure.focus()
   await page.keyboard.press('Enter')

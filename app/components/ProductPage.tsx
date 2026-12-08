@@ -13,7 +13,7 @@ export default function ProductPage({ product }: { product: Product }) {
         <p className="hero-kicker">{product.kicker}</p>
         <h2>{product.promise}</h2>
         <p>{product.summary}</p>
-        <div className="hero-actions"><Link className="button button-primary" href="/pilot">Explore a pilot</Link><Link className="text-link" href="/zaukriti-os">Built on Zaukriti OS <ArrowUpRight size={16} /></Link></div>
+        <div className="hero-actions"><Link className="button button-primary" href="/pilot">Explore a pilot</Link><Link className="text-link" href="/os">Built on Zaukriti OS <ArrowUpRight size={16} /></Link></div>
         <div className="product-orbit" data-parallax aria-hidden="true"><span /><span /><i /></div>
       </section>
 

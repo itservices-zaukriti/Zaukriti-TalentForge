@@ -90,7 +90,7 @@ export const products: Product[] = [
 export const navigation = [
   { label: 'Vision', href: '/vision' },
   { label: 'Products', href: '/#products' },
-  { label: 'Zaukriti OS', href: '/zaukriti-os' },
+  { label: 'Zaukriti OS', href: '/os' },
   { label: 'Enterprise AI', href: '/enterprise-ai' },
   { label: 'Research', href: '/research' },
   { label: 'Company', href: '/leadership' },
@@ -104,7 +104,7 @@ export const maturity = [
 ]
 
 export const routes = [
-  'vision', 'yufern', 'vuhalo', 'phalavista', 'gaalume', 'zaukriti-os',
+  'vision', 'yufern', 'vuhalo', 'phalavista', 'gaalume', 'os',
   'enterprise-ai', 'research', 'leadership', 'partnerships', 'demo', 'pilot',
   'careers', 'contact', 'privacy', 'terms',
 ]

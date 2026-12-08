@@ -13,7 +13,7 @@ export default function SiteFooter() {
         <div>
           <strong>Explore</strong>
           <Link href="/vision">Vision & story</Link>
-          <Link href="/zaukriti-os">Zaukriti OS</Link>
+          <Link href="/os">Zaukriti OS</Link>
           <Link href="/enterprise-ai">Enterprise AI</Link>
           <Link href="/research">Research</Link>
         </div>

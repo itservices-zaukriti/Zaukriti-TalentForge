@@ -3,7 +3,7 @@ const { existsSync, readFileSync } = require('node:fs')
 const { join } = require('node:path')
 
 const routes = [
-  '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/zaukriti-os',
+  '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/os', '/zaukriti-os',
   '/enterprise-ai', '/research', '/leadership', '/partnerships', '/demo',
   '/pilot', '/careers', '/contact', '/privacy', '/terms',
 ]
@@ -20,7 +20,8 @@ for (const [route, html] of pages) {
   assert.match(html, /id="main-content"/)
   assert.match(html, /<img[^>]+src="\/logo\.png"/)
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
-  assert.equal(new URL(canonical).href, new URL(route, origin).href, `${route} canonical URL`)
+  const canonicalRoute = route === '/zaukriti-os' ? '/os' : route
+  assert.equal(new URL(canonical).href, new URL(canonicalRoute, origin).href, `${route} canonical URL`)
 
   if (enquiryRoutes.has(route)) {
     assert.ok(!html.includes('<form'), `${route} must not expose a pre-hydration form`)
@@ -44,7 +45,9 @@ for (const [route, html] of pages) {
 
 assert.ok(read('robots.txt').includes(`${origin}/sitemap.xml`))
 const sitemap = read('sitemap.xml')
-assert.equal([...sitemap.matchAll(/<loc>/g)].length, routes.length)
+assert.equal([...sitemap.matchAll(/<loc>/g)].length, routes.length - 1)
+assert.ok(sitemap.includes(origin + '/os'))
+assert.ok(!sitemap.includes(origin + '/zaukriti-os'))
 assert.ok(read('404.html'))
 assert.ok(pages.get('/').includes('/brand/intelligence-without-boundaries.webp'))
 console.log(`Verified ${routes.length} static pages, local links and assets, sitemap, robots and enquiry fallbacks.`)

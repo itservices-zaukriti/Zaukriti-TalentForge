@@ -11,7 +11,7 @@ const iconMap: Record<string, React.ReactNode> = {
 
 const content: Record<string, { eyebrow: string; title: string; intro: string }> = {
   vision: { eyebrow: 'Our vision & story', title: 'Every moment in life is an event.', intro: 'Learning. Healing. Earning. Seeking justice. We build intelligence around the moments that shape human possibility.' },
-  'zaukriti-os': { eyebrow: 'Shared enterprise foundation', title: 'One intelligence foundation. Many specialist worlds.', intro: 'Zaukriti OS is our architectural vision for reusable, governed intelligence across independent enterprise domains.' },
+  'os': { eyebrow: 'Shared enterprise foundation', title: 'One intelligence foundation. Many specialist worlds.', intro: 'Zaukriti OS is our architectural vision for reusable, governed intelligence across independent enterprise domains.' },
   'enterprise-ai': { eyebrow: 'Enterprise transformation', title: 'Modernize what matters. Preserve what already works.', intro: 'We help organizations add governed intelligence to authorized systems, data and workflows—without assuming everything must be replaced.' },
   research: { eyebrow: 'Research & innovation', title: 'Explore broadly. Validate rigorously.', intro: 'Our research direction connects multilingual AI, domain knowledge, enterprise architecture and human accountability.' },
   leadership: { eyebrow: 'Founder & leadership', title: 'Built from curiosity about how people live across systems.', intro: 'Zaukriti began with a young founder’s observation that language, culture and institutional complexity often determine who gets understood.' },
@@ -37,7 +37,7 @@ function renderBody(slug: string) {
     <section className="section story-ribbon"><div><span>Learning</span><p>A subject becomes understandable.</p></div><div><span>Healing</span><p>A family can express what matters.</p></div><div><span>Earning</span><p>Evidence becomes a useful financial picture.</p></div><div><span>Justice</span><p>A grievance finds a clearer path.</p></div></section>
   </>
 
-  if (slug === 'zaukriti-os') {
+  if (slug === 'os') {
     const cards = [
       ['architecture', 'Domain-agnostic core', 'Reusable orchestration with independent specialist domain engines.'], ['orchestration', 'Specialist intelligence', 'Domain capabilities stay bounded, governed and independently evolvable.'],
       ['data', 'Canonical meaning', 'Versioned data models, taxonomy and standards establish shared understanding.'], ['language', 'Multimodal interaction', 'Conversation, voice, documents and OCR across languages and modalities.'],

@@ -30,6 +30,10 @@ The storyboard cards reuse the existing Zaukriti artwork and approved scene desc
 | [Motion for React](https://motion.dev/docs/react-use-reduced-motion), [Anime.js](https://animejs.com/documentation/getting-started/using-with-react) | Evaluated their reduced-motion and React integration patterns. GSAP covers the website animation scope. |
 | [tsParticles](https://particles.js.org/) | Full particle engine evaluated. The website uses 28 decorative HTML points with reduced-motion support. |
 
+## Product routes
+
+The public website serves /yufern, /vuhalo, /phalavista, /gaalume and /os on zaukriti.ai. The previous /zaukriti-os URL stays available and points search engines to /os. An authenticated workspace requires its own approved application deployment, session boundary and verified API contract.
+
 ## Adoption
 
 Confirm each production frontend and its target release branch. Integrate the tokens into the host's current styling and adapt the primitives to its existing localization, authentication, permissions and service APIs. Verify with synthetic workflow fixtures and the domain's approved test environment before releasing to users.
