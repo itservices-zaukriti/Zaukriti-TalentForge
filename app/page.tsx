@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from './components/SiteLink'
 import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Globe2, GraduationCap, Handshake, HeartPulse, Landmark, Layers3, Play, Sparkles, Users } from 'lucide-react'
 import { maturity, products } from '@/lib/site-data'
 

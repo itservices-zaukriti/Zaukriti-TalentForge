@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from './SiteLink'
 import { usePathname } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'

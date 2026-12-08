@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './SiteLink'
 import BrandMark from './BrandMark'
 
 export default function SiteFooter() {

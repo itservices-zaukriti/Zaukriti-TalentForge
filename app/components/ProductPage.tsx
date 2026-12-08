@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './SiteLink'
 import { Product } from '@/lib/site-data'
 import { ArrowUpRight, CheckCircle2, Play } from 'lucide-react'
 

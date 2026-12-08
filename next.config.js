@@ -3,6 +3,7 @@ const staticExport = process.env.ZAUKRITI_STATIC_EXPORT === '1';
 
 const nextConfig = {
   reactStrictMode: true,
+  env: { NEXT_PUBLIC_ZAUKRITI_STATIC_EXPORT: staticExport ? '1' : '0' },
   poweredByHeader: false,
   turbopack: {
     root: __dirname,

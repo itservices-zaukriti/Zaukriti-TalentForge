@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './SiteLink'
 import InquiryForm from './InquiryForm'
 import { maturity, products } from '@/lib/site-data'
 import { ArrowUpRight, Braces, Building2, CheckCircle2, CloudCog, Compass, DatabaseZap, Fingerprint, Globe2, Handshake, HeartHandshake, Languages, Layers3, Microscope, Network, Scale, ShieldCheck, Sparkles, Users } from 'lucide-react'
