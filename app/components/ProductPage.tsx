@@ -1,9 +1,12 @@
 import Link from './SiteLink'
 import CinematicMotion from './CinematicMotion'
+import { ProductTrust } from './TrustCentre'
+import { trustProfiles } from '@/lib/trust-data'
 import { Product } from '@/lib/site-data'
 import { ArrowUpRight, CheckCircle2, Play } from 'lucide-react'
 
 export default function ProductPage({ product }: { product: Product }) {
+  const trust = Object.entries(trustProfiles).find(([key]) => key === product.slug)?.[1]
   return (
     <main data-cinematic style={{ '--accent': product.accent } as React.CSSProperties}>
       <CinematicMotion />
@@ -26,6 +29,8 @@ export default function ProductPage({ product }: { product: Product }) {
         </div>
         <div className="capability-list">{product.capabilities.map((item) => <div key={item}><CheckCircle2 size={18} /><span>{item}</span></div>)}</div>
       </section>
+
+      {trust && <ProductTrust profile={trust} />}
 
       <section id="storyboard" className="section storyboard-section" data-cinematic-reveal>
         <div className="section-heading"><div><div className="section-label"><Play size={15} /> 60-second film storyboard</div><h2>{product.promise}</h2></div><p>An illustrative story inspired by a common human experience. The scenes depict the product vision.</p></div>

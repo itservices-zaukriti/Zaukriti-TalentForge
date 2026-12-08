@@ -3,7 +3,7 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 const routes = [
   '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/os', '/zaukriti-os',
   '/enterprise-ai', '/research', '/leadership', '/partnerships', '/demo',
-  '/pilot', '/careers', '/contact', '/privacy', '/terms',
+  '/pilot', '/careers', '/contact', '/privacy', '/terms', '/trust',
 ]
 
 async function screenshot(page: Page, info: TestInfo, filename: string) {
@@ -35,8 +35,8 @@ test('public pages render linked assets and fit the viewport', async ({ page }, 
     await expect(page.locator('.site-header .wordmark img'), route).toHaveJSProperty('complete', true)
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow, route).toBeLessThanOrEqual(2)
-    if (['/', '/phalavista'].includes(route)) {
-      await screenshot(page, info, route === '/' ? 'homepage' : 'phalavista')
+    if (['/', '/phalavista', '/trust'].includes(route)) {
+      await screenshot(page, info, route === '/' ? 'homepage' : route.slice(1))
     }
   }
   expect(failed).toEqual([])
@@ -85,4 +85,26 @@ test('enquiry form opens a draft confirmation with synthetic data', async ({ pag
   await page.getByRole('button', { name: 'Request a private conversation' }).click()
   await expect(page.getByRole('status')).toContainText('Review and send the draft in your email app.')
   await expect(page.getByRole('link', { name: 'hello@zaukriti.ai' }).first()).toHaveAttribute('href', 'mailto:hello@zaukriti.ai')
+})
+
+test('trust centre scopes claims and links to every product profile', async ({ page }, info) => {
+  await page.goto('/trust')
+  await expect(page.getByRole('heading', { name: 'Enterprise Trust Centre' })).toBeVisible()
+  await expect(page.getByText('Independent certification', { exact: true })).toBeVisible()
+  await expect(page.getByText('Verified standards conformance', { exact: true })).toBeVisible()
+  const directory = page.locator('.trust-directory')
+  for (const [product, url] of [['YuFern', '/yufern'], ['VuHalo', '/vuhalo'], ['PhalaVista', '/phalavista'], ['GaaLume', '/gaalume'], ['Zaukriti OS', '/os']]) {
+    await expect(directory.getByRole('link', { name: new RegExp(product) })).toHaveAttribute('href', url + '#standards')
+  }
+  await directory.getByRole('link', { name: /VuHalo/ }).click()
+  await expect(page).toHaveURL(/\/vuhalo#standards$/)
+  const section = page.locator('#standards')
+  await expect(section.getByRole('heading', { name: 'Verified test scope' })).toBeVisible()
+  await section.getByText('Standards and versions', { exact: true }).focus()
+  await page.keyboard.press('Enter')
+  await expect(section.getByRole('link', { name: /HL7 FHIR R4/ })).toBeVisible()
+  await expect(section.getByRole('link', { name: /X12N 5010/ })).toBeVisible()
+  await page.goto('/os#standards')
+  await expect(page.getByRole('heading', { name: 'Governance & architecture' })).toBeVisible()
+  await screenshot(page, info, 'os-governance')
 })

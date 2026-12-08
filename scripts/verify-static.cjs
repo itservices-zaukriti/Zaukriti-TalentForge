@@ -5,7 +5,7 @@ const { join } = require('node:path')
 const routes = [
   '/', '/vision', '/yufern', '/vuhalo', '/phalavista', '/gaalume', '/os', '/zaukriti-os',
   '/enterprise-ai', '/research', '/leadership', '/partnerships', '/demo',
-  '/pilot', '/careers', '/contact', '/privacy', '/terms',
+  '/pilot', '/careers', '/contact', '/privacy', '/terms', '/trust',
 ]
 const enquiryRoutes = new Set(['/partnerships', '/demo', '/pilot', '/careers', '/contact'])
 const origin = 'https://zaukriti.ai'

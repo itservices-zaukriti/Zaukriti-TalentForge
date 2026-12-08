@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './cinematic.css'
+import './trust.css'
 import SiteHeader from './components/SiteHeader'
 import SiteFooter from './components/SiteFooter'
 

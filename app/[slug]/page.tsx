@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ProductPage from '../components/ProductPage'
 import StandardPage from '../components/StandardPage'
+import TrustCentre from '../components/TrustCentre'
 import { products, routes } from '@/lib/site-data'
 
 export const dynamicParams = false
@@ -20,7 +21,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (includeWorkbench && slug === previewSlug) return { title: 'Design System Workbench', robots: { index: false, follow: false } }
   const product = products.find((item) => item.slug === slug)
   if (product) return { title: product.name, description: product.summary, alternates: { canonical: `/${slug}` } }
-  const names: Record<string,string> = { vision:'Our Vision & Story', os:'Zaukriti OS', 'enterprise-ai':'Enterprise AI Transformation', research:'Research & Innovation', leadership:'Founder & Leadership', partnerships:'Partnerships', demo:'Request a Demo', pilot:'Pilot Programme', careers:'Careers', contact:'Contact', privacy:'Privacy Policy', terms:'Terms' }
+  if (slug === 'trust') return { title: 'Enterprise Trust Centre', description: 'Standards, regulatory applicability, interoperability and scoped assurance across the Zaukriti portfolio.', alternates: { canonical: '/trust' } }
+  const names: Record<string,string> = { vision:'Our Vision & Story', os:'Zaukriti OS', 'enterprise-ai':'Enterprise AI Transformation', research:'Research & Innovation', leadership:'Founder & Leadership', partnerships:'Partnerships', demo:'Request a Demo', pilot:'Pilot Programme', careers:'Careers', contact:'Contact', privacy:'Privacy Policy', terms:'Terms', trust:'Enterprise Trust Centre' }
   return { title: names[slug] || 'Zaukriti.AI', alternates: { canonical: `/${slug}` } }
 }
 
@@ -34,5 +36,6 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
   const product = products.find((item) => item.slug === slug)
   if (product) return <ProductPage product={product}/>
   if (!routes.includes(slug)) notFound()
+  if (slug === 'trust') return <TrustCentre />
   return <StandardPage slug={slug}/>
 }

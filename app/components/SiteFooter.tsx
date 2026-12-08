@@ -26,6 +26,7 @@ export default function SiteFooter() {
         </div>
         <div>
           <strong>Legal</strong>
+          <Link href="/trust">Trust Centre</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <a href="mailto:hello@zaukriti.ai">hello@zaukriti.ai</a>

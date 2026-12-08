@@ -94,6 +94,7 @@ export const navigation = [
   { label: 'Enterprise AI', href: '/enterprise-ai' },
   { label: 'Research', href: '/research' },
   { label: 'Company', href: '/leadership' },
+  { label: 'Trust Centre', href: '/trust' },
 ]
 
 export const maturity = [
@@ -106,5 +107,5 @@ export const maturity = [
 export const routes = [
   'vision', 'yufern', 'vuhalo', 'phalavista', 'gaalume', 'os',
   'enterprise-ai', 'research', 'leadership', 'partnerships', 'demo', 'pilot',
-  'careers', 'contact', 'privacy', 'terms',
+  'careers', 'contact', 'privacy', 'terms', 'trust',
 ]
