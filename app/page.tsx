@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Globe2, GraduationCap
 import { maturity, products } from '@/lib/site-data'
 
 export default function Home() {
-  return <main>
+  return <main className="home-page">
     <section className="home-hero">
       <Image className="hero-image" src="/brand/intelligence-without-boundaries.webp" alt="A student, family, professional and citizen connected by one luminous intelligence foundation" fill preload sizes="100vw" />
       <div className="hero-scrim" />
