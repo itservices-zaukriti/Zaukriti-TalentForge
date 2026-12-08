@@ -20,10 +20,7 @@ not establish source equivalence across every branch or establish permission to
 reuse individual files. The original prototype should be retained while relevant
 owners review its unique material and any third-party components.
 
-Keep the existing website history as the predecessor record. A dedicated
-website-only repository under the current company account is the preferred
-long-term layout. Establish its deployment association and previous-site
-rollback before transferring production or retiring the predecessor.
-
-Archive, migration and integration changes remain pending. Both access paths
-available to this chat reported read-only permissions on the legacy repositories.
+The official website is maintained on the `codex/website-production` branch.
+TalentForge continues to have its original default branch and historical tag.
+The visibility, archival status and deployment configuration of the legacy
+repositories are preserved pending evidence that they have no active consumers.

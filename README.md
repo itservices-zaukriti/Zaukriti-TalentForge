@@ -25,10 +25,10 @@ partnerships, readiness or outcomes without verified, authorized evidence.
 
 ## Deployment
 
-The site is a Next.js application intended for the existing Vercel project.
-No database, payment provider, analytics tracker or product secret is required.
-Domain and DNS changes must be reviewed separately so company mail and product
-subdomains remain unaffected.
+Production uses the static Next.js export on the `zaukriti-ai-production`
+ChatGPT Sites project. Run `npm run build:static` and `npm run verify:static`
+before packaging `out/`. No application secrets are required.
+See the [deployment runbook](docs/DEPLOYMENT_RUNBOOK.md) for DNS and rollback.
 
 ## Legacy preservation
 

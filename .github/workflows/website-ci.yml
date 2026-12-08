@@ -2,9 +2,9 @@ name: Website CI
 
 on:
   push:
-    branches: [main, codex/global-brand-relaunch]
+    branches: [main, codex/global-brand-relaunch, codex/website-production]
   pull_request:
-    branches: [main]
+    branches: [main, codex/website-production]
 
 permissions:
   contents: read

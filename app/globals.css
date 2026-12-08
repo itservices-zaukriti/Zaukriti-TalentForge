@@ -36,3 +36,21 @@
 @media (max-height: 790px) {
   .home-hero .scroll-cue { display: none; }
 }
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    background: #0c1725;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-hero h1 {
+    font-size: clamp(1.8rem, 9.5vw, 3.3rem);
+  }
+}

@@ -1,44 +1,22 @@
 # Website deployment and rollback runbook
 
-## Hosting and rollback
+## Production
 
-On 8 December 2026, the apex and `www` resolved to the same host. The apex
-served a page titled `TUD` over HTTP through Caddy. The eight historical GitHub
-production deployment records are from Vercel and report canceled or failed
-deployments. Confirm the active hosting project and document the treatment of
-the existing site before cutover. The relaunch requires no application secrets.
+- Website source branch: `codex/website-production`
+- Hosting: ChatGPT Sites project `zaukriti-ai-production`
+- Public hostnames: [zaukriti.ai](https://zaukriti.ai/) and [www.zaukriti.ai](https://www.zaukriti.ai/)
+- DNS: GoDaddy, with `ns41.domaincontrol.com` and `ns42.domaincontrol.com` authoritative
+- Current web records: apex A records `162.159.143.30` and `172.66.3.26`, and `www` CNAME `custom-domains.chatgpt.site.`
 
-## Pre-deployment checks
+## Release
 
-1. Verify the routing and deployment method on the confirmed host.
-2. Record the active document root or upstream, the deployed revision or image,
-   and a recoverable copy of the active site and relevant host configuration.
-3. Confirm `zaukriti.ai` and `www.zaukriti.ai` only; do not alter MX records or
-   product subdomains.
-4. Run `npm ci`, `npm run typecheck` and `npm run build`.
-5. Review the preview deployment on desktop and mobile before promoting it.
-
-The existing Next.js server deployment uses `npm run build` and `npm start`.
-For Caddy or another static host, `npm run build:static` exports `out/`. Serve
-existing paths or their `.html` equivalents and use `404.html` for missing
-routes. Reproduce the application's security headers and the approved legacy
-domain redirects at the host. Stage the new document root separately, then
-switch the confirmed site route only after checking the preview and recording
-the previous target for immediate rollback.
+1. Run `npm ci`, `npm audit --audit-level=high`, `npm run build:static` and `npm run verify:static`.
+2. Package `out/` using the existing Sites hosting manifest and save a new Site version.
+3. Deploy that version to the existing audience. Check both hostnames for valid HTTPS, all 17 routes, the supplied logo and the product pages.
+4. Check the mobile menu and enquiry form. An enquiry opens a draft addressed to `hello@zaukriti.ai` for the visitor to review and send.
 
 ## Rollback
 
-- Restore the recorded active deployment and routing on the confirmed host.
-- The `v1.2-stable` tag preserves the old TalentForge source. Use it only when
-  intentionally restoring TalentForge and after reviewing its dependencies and
-  application environment.
-- Recheck SSL, canonical redirects, forms and domain routing after rollback.
+Redeploy the last known-good saved version of the same Sites project. Keep the current web DNS for a normal code rollback. After redeployment, verify both hostnames, the enquiry form and [Tamil Urban Dictionary](https://tamilurbandictionary.com/).
 
-## Production acceptance
-
-- HTTPS valid on apex and `www`
-- Navigation, sitemap and robots endpoints respond
-- All 17 public routes render without runtime errors
-- No product secrets appear in client output
-- Enquiry forms open a reviewable email without storing website form data
-- Product claims retain their maturity and professional-responsibility language
+Before the cutover, both `@` and `www` were A records pointing to `68.183.83.134` (TTL 600). Restoring those records would route traffic back to the old DigitalOcean Caddy host. Confirm access to that server, its configured routes and its certificates before using this infrastructure rollback. The old apex virtual host returned TUD over HTTP. Keep company MX records and product domains in place.
