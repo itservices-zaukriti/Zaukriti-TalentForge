@@ -1,31 +1,25 @@
 {
-  "name": "zaukriti-talentforge",
-  "version": "0.1.0",
+  "name": "zaukriti-ai-global-site",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
+    "build:static": "node scripts/build-static.cjs",
+    "verify:static": "node scripts/verify-static.cjs",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.91.1",
-    "crypto-js": "^4.2.0",
-    "google-auth-library": "^10.5.0",
-    "google-spreadsheet": "^5.0.2",
-    "lucide-react": "^0.330.0",
-    "next": "14.1.0",
-    "razorpay": "^2.9.6",
-    "react": "^18",
-    "react-dom": "^18",
-    "resend": "^6.9.1"
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
   },
   "devDependencies": {
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^8",
-    "eslint-config-next": "14.1.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "typescript": "^5"
   }
 }
