@@ -1,9 +1,10 @@
 import Image from 'next/image'
+import './home-logos.css'
 import Link from './components/SiteLink'
 import CinematicMotion from './components/CinematicMotion'
 import IntelligenceField from './components/IntelligenceField'
 import ProductStoryRail from './components/ProductStoryRail'
-import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Clapperboard, Globe2, GraduationCap, Handshake, HeartPulse, Landmark, Layers3, Play, Sparkles, Users } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Building2, CheckCircle2, Clapperboard, Globe2, GraduationCap, Handshake, Layers3, Play, Sparkles, Users } from 'lucide-react'
 import { maturity, products } from '@/lib/site-data'
 
 export default function Home() {
@@ -31,17 +32,36 @@ export default function Home() {
 
     <section id="products" className="section products-section">
       <div className="section-heading"><div><div className="section-label">Four flagship product visions</div><h2>Different domains.<br/>One human purpose.</h2></div><p>Each product is designed as an independent specialist intelligence environment, connected by shared architecture and governed by people.</p></div>
-      <div className="product-grid">{products.map((product, index) => {
-        const Icon = [GraduationCap, HeartPulse, Landmark, Building2][index]
-        return <Link href={`/${product.slug}`} className="product-card" key={product.slug} style={{ '--accent': product.accent } as React.CSSProperties}>
-          <span className="product-index">0{index + 1}</span><div className="product-icon"><Icon /></div><small>{product.pillar}</small><h3>{product.name}</h3><p>{product.kicker}</p><strong>{product.promise}</strong><ArrowUpRight className="card-arrow" />
-        </Link>
-      })}</div>
+      <div className="product-grid">
+        {products.map((product, index) => (
+          <Link href={`/${product.slug}`} className="product-card" key={product.slug} style={{ '--accent': product.accent } as React.CSSProperties}>
+            <span className="product-index">0{index + 1}</span>
+            <div className="product-card-logo">
+              <Image src={`/brand/products/${product.slug}.webp`} width={128} height={128} alt="" />
+            </div>
+            <small>{product.pillar}</small>
+            <h3>{product.name}</h3>
+            <p>{product.kicker}</p>
+            <strong>{product.promise}</strong>
+            <ArrowUpRight className="card-arrow" />
+          </Link>
+        ))}
+      </div>
     </section>
 
     <section className="foundation-section">
       <IntelligenceField />
-      <div className="foundation-visual" aria-hidden="true"><div className="core-orb"><span>Z</span></div>{products.map((p,i)=><i key={p.slug} style={{ '--i': i, '--accent': p.accent } as React.CSSProperties}/>)}</div>
+      <div className="foundation-visual" role="group" aria-label="Four products connected by Zaukriti OS">
+        <div className="foundation-logo foundation-hub">
+          <Image src="/brand/products/zaukriti-ai.webp" width={166} height={166} alt="Zaukriti.AI" />
+        </div>
+        {products.map((product) => (
+          <Link href={`/${product.slug}`} className="foundation-logo foundation-node" key={product.slug}
+            data-product={product.slug} aria-label={product.name} style={{ '--accent': product.accent } as React.CSSProperties}>
+            <Image src={`/brand/products/${product.slug}.webp`} width={104} height={104} alt="" />
+          </Link>
+        ))}
+      </div>
       <div className="foundation-copy"><div className="section-label">The shared foundation</div><h2 data-cinematic-reveal>Zaukriti OS</h2><p>Our architectural vision for domain-agnostic orchestration, specialist engines, multilingual interaction, canonical meaning and enterprise-grade human oversight.</p><ul><li><Layers3/>One reusable intelligence foundation</li><li><Globe2/>Model and deployment choice</li><li><Users/>Human review and authorization</li><li><CheckCircle2/>Auditability, privacy and isolation</li></ul><Link className="text-link" href="/os">Explore the architecture <ArrowUpRight size={16}/></Link></div>
     </section>
 
