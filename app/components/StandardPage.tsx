@@ -1,10 +1,11 @@
 import Link from './SiteLink'
+import LeadershipStory from './LeadershipStory'
 import InquiryForm from './InquiryForm'
 import ArchitectureReveal from './ArchitectureReveal'
 import { ProductTrust } from './TrustCentre'
 import { trustProfiles } from '@/lib/trust-data'
 import { maturity, products } from '@/lib/site-data'
-import { ArrowUpRight, Braces, Building2, CheckCircle2, CloudCog, Compass, DatabaseZap, Fingerprint, Globe2, Handshake, HeartHandshake, Languages, Layers3, Microscope, Network, Scale, ShieldCheck, Sparkles, Users } from 'lucide-react'
+import { ArrowUpRight, Braces, Building2, CheckCircle2, CloudCog, Compass, DatabaseZap, Fingerprint, Globe2, Handshake, HeartHandshake, Languages, Layers3, Microscope, Network, Scale, ShieldCheck, Users } from 'lucide-react'
 
 const iconMap: Record<string, React.ReactNode> = {
   architecture: <Layers3 />, orchestration: <Network />, language: <Languages />, data: <DatabaseZap />,
@@ -16,7 +17,7 @@ const content: Record<string, { eyebrow: string; title: string; intro: string }>
   'os': { eyebrow: 'Shared enterprise foundation', title: 'One intelligence foundation. Many specialist worlds.', intro: 'Zaukriti OS is our architectural vision for reusable, governed intelligence across independent enterprise domains.' },
   'enterprise-ai': { eyebrow: 'Enterprise transformation', title: 'Modernize what matters. Preserve what already works.', intro: 'We help organizations add governed intelligence to authorized systems, data and workflows—without assuming everything must be replaced.' },
   research: { eyebrow: 'Research & innovation', title: 'Explore broadly. Validate rigorously.', intro: 'Our research direction connects multilingual AI, domain knowledge, enterprise architecture and human accountability.' },
-  leadership: { eyebrow: 'Founder & leadership', title: 'Built from curiosity about how people live across systems.', intro: 'Zaukriti began with a young founder’s observation that language, culture and institutional complexity often determine who gets understood.' },
+  leadership: { eyebrow: 'Founder & leadership', title: 'The people behind Zaukriti.AI', intro: 'The story of how field experience, AI research and a family’s curiosity shaped four products for everyday life.' },
   partnerships: { eyebrow: 'Partnerships', title: 'Build the evidence together.', intro: 'We work with institutions, domain professionals, enterprises, researchers and technology providers who value responsible validation.' },
   demo: { eyebrow: 'Request a demo', title: 'Start with your real operating context.', intro: 'Tell us what you are trying to improve. We will respond with an evidence-conscious conversation—not a generic product pitch.' },
   pilot: { eyebrow: 'Pilot programme', title: 'From promising capability to trusted practice.', intro: 'Join a structured validation journey designed around clear scope, professional supervision and measurable learning.' },
@@ -53,7 +54,7 @@ function renderBody(slug: string) {
 
   if (slug === 'research') return <><section className="section research-grid">{[['Multilingual intelligence',<Languages key="i"/>],['Domain knowledge systems',<Microscope key="i"/>],['Human–AI collaboration',<Users key="i"/>],['Trustworthy enterprise AI',<ShieldCheck key="i"/>]].map(([t,i])=><article key={String(t)}>{i}<h2>{t}</h2><p>Research questions, design experiments and supervised validation intended to strengthen practical enterprise systems.</p></article>)}</section><section className="section evidence-section"><div><div className="section-label">Public communication standard</div><h2>Our maturity language</h2><p>Every public capability should be traceable to its real status. Until product scope is independently verified, this website speaks in terms of vision, architecture and pilot intent.</p></div><div>{maturity.map(m=><article key={m.label}><span/><div><h3>{m.label}</h3><p>{m.description}</p></div></article>)}</div></section></>
 
-  if (slug === 'leadership') return <><section className="section founder-panel"><div className="founder-portrait" aria-label="Founder photography awaiting authorized image"><Sparkles/><span>Authorized founder portrait to be added</span></div><div><div className="section-label">A verified story, still being written</div><h2>Curiosity became an enterprise mission.</h2><p>The founder journey is rooted in observing how language and institutional barriers shape people’s opportunities—and in asking whether technology can make those systems more humane.</p><p>Only verified achievements, approved biography and authorized photography will be published. This page deliberately avoids inventing credentials or personal details.</p><div className="company-origin"><Building2/><p><strong>Why “Events”?</strong><br/>Because learning, healing, earning and seeking justice are not abstract sectors. They are consequential events in a human life.</p></div></div></section></>
+  if (slug === 'leadership') return <LeadershipStory />
 
   if (slug === 'partnerships') return <><section className="section partnership-grid">{[['Institutions',Building2],['Domain professionals',Scale],['Technology partners',Globe2],['Investors & ecosystem',Handshake]].map(([title,Icon])=><article key={String(title)}><Icon/><h2>{String(title)}</h2><p>Collaborate on evidence, responsible integration and enterprise validation.</p></article>)}</section><section className="section form-section"><div><div className="section-label">Begin with alignment</div><h2>What could we validate together?</h2><p>We prioritize partnerships with a clear domain problem, accountable stakeholders and a realistic path to supervised learning.</p></div><InquiryForm intent="partnership"/></section></>
 
