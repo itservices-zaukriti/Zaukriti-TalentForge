@@ -1,5 +1,6 @@
 import Link from './SiteLink'
 import LeadershipStory from './LeadershipStory'
+import CompanyInitiatives from './CompanyInitiatives'
 import InquiryForm from './InquiryForm'
 import ArchitectureReveal from './ArchitectureReveal'
 import { ProductTrust } from './TrustCentre'
@@ -13,7 +14,7 @@ const iconMap: Record<string, React.ReactNode> = {
 }
 
 const content: Record<string, { eyebrow: string; title: string; intro: string }> = {
-  vision: { eyebrow: 'Our vision & story', title: 'Every moment in life is an event.', intro: 'Learning. Healing. Earning. Seeking justice. We build intelligence around the moments that shape human possibility.' },
+  vision: { eyebrow: 'About Zaukriti.AI', title: 'Every moment in life is an event.', intro: 'Learning. Healing. Earning. Seeking justice. We build intelligence around the moments that shape human possibility.' },
   'os': { eyebrow: 'Shared enterprise foundation', title: 'One intelligence foundation. Many specialist worlds.', intro: 'Zaukriti OS is our architectural vision for reusable, governed intelligence across independent enterprise domains.' },
   'enterprise-ai': { eyebrow: 'Enterprise transformation', title: 'Modernize what matters. Preserve what already works.', intro: 'We help organizations add governed intelligence to authorized systems, data and workflows—without assuming everything must be replaced.' },
   research: { eyebrow: 'Research & innovation', title: 'Explore broadly. Validate rigorously.', intro: 'Our research direction connects multilingual AI, domain knowledge, enterprise architecture and human accountability.' },
@@ -36,6 +37,7 @@ export default function StandardPage({ slug }: { slug: string }) {
 function renderBody(slug: string) {
   if (slug === 'vision') return <>
     <section className="section origin-grid"><div className="origin-quote">“AI is our technology.<br /><em>Human empowerment is our purpose.</em>”</div><div><p>Our journey began with two young minds observing how differently people experience language, education and social institutions across India and internationally.</p><p>The name <strong>Zaukriti Events Private Limited</strong> reflects a simple belief: every meaningful moment is an event. The company now carries that philosophy into four fundamental domains.</p></div></section>
+    <CompanyInitiatives />
     <section className="section"><div className="pillar-grid">{products.map((p) => <Link href={`/${p.slug}`} key={p.slug} style={{ '--accent': p.accent } as React.CSSProperties}><span>{p.pillar}</span><h2>{p.name.replace('Zaukriti.', '')}</h2><p>{p.promise}</p><ArrowUpRight /></Link>)}</div></section>
     <section className="section story-ribbon"><div><span>Learning</span><p>A subject becomes understandable.</p></div><div><span>Healing</span><p>A family can express what matters.</p></div><div><span>Earning</span><p>Evidence becomes a useful financial picture.</p></div><div><span>Justice</span><p>A grievance finds a clearer path.</p></div></section>
   </>
@@ -56,9 +58,29 @@ function renderBody(slug: string) {
 
   if (slug === 'leadership') return <LeadershipStory />
 
-  if (slug === 'partnerships') return <><section className="section partnership-grid">{[['Institutions',Building2],['Domain professionals',Scale],['Technology partners',Globe2],['Investors & ecosystem',Handshake]].map(([title,Icon])=><article key={String(title)}><Icon/><h2>{String(title)}</h2><p>Collaborate on evidence, responsible integration and enterprise validation.</p></article>)}</section><section className="section form-section"><div><div className="section-label">Begin with alignment</div><h2>What could we validate together?</h2><p>We prioritize partnerships with a clear domain problem, accountable stakeholders and a realistic path to supervised learning.</p></div><InquiryForm intent="partnership"/></section></>
+  if (slug === 'partnerships') return <>
+    <section className="section partnership-grid">{[['Institutions',Building2],['Domain professionals',Scale],['Technology partners',Globe2],['Investors & ecosystem',Handshake]].map(([title,Icon])=><article key={String(title)}><Icon/><h2>{String(title)}</h2><p>Collaborate on evidence, responsible integration and enterprise validation.</p></article>)}</section>
+    <section id="education-partnerships" className="section form-section" aria-labelledby="partnership-enquiry">
+      <div>
+        <h2 id="partnership-enquiry">Discuss a partnership</h2>
+        <p>For education partnerships, tell us your institution, the programmes or faculty involved, and whether you’re interested in internships, product testing or online learning.</p>
+        <p>For other partnerships, describe the problem you’d like to explore and how your team could take part.</p>
+      </div>
+      <InquiryForm intent="partnership" />
+    </section>
+  </>
 
-  if (['demo','pilot','contact','careers'].includes(slug)) return <section className="section form-section"><div>{slug === 'pilot' ? <HeartHandshake/> : slug === 'careers' ? <Users/> : <Globe2/>}<h2>{slug === 'careers' ? 'Tell us what you want to help build.' : 'Tell us enough to route the conversation well.'}</h2><p>We will not use your enquiry to claim a partnership, customer relationship or endorsement.</p></div><InquiryForm intent={(slug === 'careers' ? 'career' : slug) as 'demo'|'pilot'|'contact'|'career'}/></section>
+  if (slug === 'careers') return <section id="internships" className="section form-section" aria-labelledby="internship-enquiry">
+    <div>
+      <Users aria-hidden="true" />
+      <h2 id="internship-enquiry">Internship and career enquiries</h2>
+      <p>If you’re interested in an internship, tell us your college, programme, year of study, languages and the product or kind of work you’d like to explore.</p>
+      <p>For a career enquiry, tell us what you’d like to work on and what experience you’d bring.</p>
+    </div>
+    <InquiryForm intent="career" />
+  </section>
+
+  if (['demo','pilot','contact'].includes(slug)) return <section className="section form-section"><div>{slug === 'pilot' ? <HeartHandshake/> : <Globe2/>}<h2>Tell us enough to route the conversation well.</h2><p>We will not use your enquiry to claim a partnership, customer relationship or endorsement.</p></div><InquiryForm intent={slug as 'demo'|'pilot'|'contact'}/></section>
 
   if (slug === 'privacy') return <section className="section policy"><p><strong>Effective:</strong> 8 December 2026</p><h2>Information you choose to send</h2><p>The public website does not store enquiry form submissions. The form opens your email application and you choose whether to send the message to hello@zaukriti.ai. Your email provider’s terms apply.</p><h2>Technical information</h2><p>Hosting providers may process basic request data needed to deliver and secure the website. We do not enable advertising trackers or cross-site profiling in this release.</p><h2>Purpose and retention</h2><p>If you email us, we use the information to respond, evaluate the relevant business conversation and meet legal obligations. Retention depends on the nature of that conversation.</p><h2>Your choices</h2><p>You may ask about, correct or request deletion of personal information by emailing hello@zaukriti.ai, subject to applicable law and legitimate record-keeping needs.</p><h2>Scope</h2><p>Product pilots and enterprise deployments require their own specific privacy notices, agreements and security reviews. This notice covers only the public website.</p></section>
 

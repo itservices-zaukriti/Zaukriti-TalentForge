@@ -1,0 +1,78 @@
+.company-initiatives {
+  border-top: 1px solid var(--line);
+}
+
+.company-valuation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.25rem 3rem;
+  margin-block-end: clamp(3rem, 8vw, 6rem);
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: linear-gradient(135deg, #131b35, #0d1a2a);
+}
+
+.company-valuation .section-label {
+  margin-block: 0 .7rem;
+  color: var(--gold);
+}
+
+.company-valuation h2,
+.company-initiatives > h2 {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.12;
+}
+
+.company-valuation h2,
+.company-valuation > p {
+  margin: 0;
+}
+
+.company-initiatives-intro {
+  max-inline-size: 49rem;
+}
+
+.company-initiative-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 1.7rem;
+}
+
+.company-initiative-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: #0d1a2a;
+}
+
+.company-initiative-grid h3 {
+  margin-block: 0 .85rem;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+}
+
+.company-initiative-grid p {
+  margin-block: 0 1rem;
+}
+
+.company-initiative-grid .button {
+  margin-block-start: auto;
+  text-align: center;
+}
+
+#internships,
+#education-partnerships {
+  scroll-margin-block-start: 5.25rem;
+}
+
+@media (max-width: 720px) {
+  .company-valuation,
+  .company-initiative-grid {
+    grid-template-columns: 1fr;
+  }
+}
